@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "form its difference triangle by setting $s_a^{(0)}=s_a$ and $s_a^{(b)}=\\lvert s_{a+1}^{(b-1)}-s_a^{(b-1)}\\rvert$ for $1\\le b\\le n-1$ and $1\\le a\\le n-b$.",
+      "id": "triangle",
+      "lean_fragment": "def MuneyGilbreathWidth.difference (s : List ℤ) : List ℤ :=\n  List.zipWith (fun x y => |y - x|) s s.tail\n\n/-- The input is row zero. Each later row is the difference of the preceding row. -/\ndef MuneyGilbreathWidth.row (s : List ℤ) : ℕ → List ℤ\n  | 0 => s\n  | r + 1 => MuneyGilbreathWidth.difference (MuneyGilbreathWidth.row s r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is Gilbreath if $s_1^{(b)}=1$ for every $1\\le b\\le n-1$.",
+      "id": "gilbreath",
+      "lean_fragment": "def MuneyGilbreathWidth.isGilbreath (s : List ℤ) : Prop :=\n  ∀ r : ℕ, 0 < r → r < s.length → (MuneyGilbreathWidth.row s r).head? = some 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal G_n$ be the set of strictly increasing Gilbreath integer sequences of length $n$ with $(s_1,s_2)=(2,3)$.",
+      "id": "admissible",
+      "lean_fragment": "def MuneyGilbreathWidth.admissible (n : ℕ) (s : List ℤ) : Prop :=\n  s.length = n ∧ s.Pairwise (fun x y => x < y) ∧\n    (∃ tail : List ℤ, s = 2 :: 3 :: tail) ∧ MuneyGilbreathWidth.isGilbreath s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\in\\mathcal G_n$, put $K_S=\\{k\\in\\mathbb Z:(s_1,\\ldots,s_n,k)\\text{ is Gilbreath}\\}$. The appended value $k$ ranges over all integers.",
+      "id": "valid-extensions",
+      "lean_fragment": "def MuneyGilbreathWidth.validExtensions (s : List ℤ) : Set ℤ :=\n  {k | MuneyGilbreathWidth.isGilbreath (s ++ [k])}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Corollary 3 gives finiteness of $K_S$.",
+      "id": "finiteness",
+      "lean_fragment": "(MuneyGilbreathWidth.validExtensions s).Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The doubling sequence is $U_n=(2^{i-1}+1)_{i=1}^n$.",
+      "id": "doubling",
+      "lean_fragment": "def MuneyGilbreathWidth.doubling (n : ℕ) : List ℤ :=\n  (List.range n).map (fun i => (2 : ℤ) ^ i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 2$, is $U_n\\in\\mathcal G_n$ with $|K_{U_n}|=2^{n-1}+1$",
+      "id": "attainment",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    MuneyGilbreathWidth.admissible n (MuneyGilbreathWidth.doubling n) ∧\n    (MuneyGilbreathWidth.validExtensions (MuneyGilbreathWidth.doubling n)).ncard =\n      2 ^ (n - 1) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does every $S\\in\\mathcal G_n$ satisfy $|K_S|\\le 2^{n-1}+1$",
+      "id": "maximum-bound",
+      "lean_fragment": "∀ s : List ℤ, MuneyGilbreathWidth.admissible n s →\n      (MuneyGilbreathWidth.validExtensions s).Finite ∧\n      (MuneyGilbreathWidth.validExtensions s).ncard ≤ 2 ^ (n - 1) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality only when $S=U_n$?",
+      "id": "uniqueness",
+      "lean_fragment": "((MuneyGilbreathWidth.validExtensions s).ncard = 2 ^ (n - 1) + 1 →\n        s = MuneyGilbreathWidth.doubling n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-84df16838af01e8a309e76453c2fb86a638455bf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition includes eligible attainment by the doubling sequence, finiteness and the universal upper bound, and uniqueness of every equality case. It formalizes the complete maximum-width conjecture using finite integer lists.",
+      "credit": "Leila Muney proposed Conjecture 30 in arXiv:2606.23721v2 on 16 July 2026, Section 12, p. 24, and restated it in Section 16(1), p. 29. Corollaries 3 and 23 and Theorem 29 establish finiteness and the attaining width, and Section 14 verifies maximality and uniqueness through length ten. The fixed problem dossier reports Shivam Patel’s subsequent proof at MathDB 375513. The growth-extremizer identification is credited by Muney to T. D. Noe’s OEIS comment in Section 14.1.",
+      "motivation": "Muney studies the full set of integer values that can extend a finite Gilbreath sequence. A sharp upper bound on its cardinality identifies the maximal branching width available at each length.",
+      "statement": "For every integer $n\\ge 2$, is $U_n\\in\\mathcal G_n$ with $|K_{U_n}|=2^{n-1}+1$, and does every $S\\in\\mathcal G_n$ satisfy $|K_S|\\le 2^{n-1}+1$ with equality only when $S=U_n$?",
+      "title": "Muney’s Conjecture 30 on maximum Gilbreath extension width"
+    },
+    "zh": {
+      "contribution": "冻结命题同时要求倍增序列合格并达到指定基数、每个合格序列的延拓集有限且满足统一上界，以及达到上界的序列唯一。它以有限整数列表形式化最大宽度猜想的完整内容。",
+      "credit": "Leila Muney 在 2026 年 7 月 16 日的 arXiv:2606.23721v2 第 24 页第 12 节提出猜想 30，并在第 29 页第 16 节第（1）问重述。推论 3、23 及定理 29 给出有限性和达到所猜想宽度的序列，第 14 节核实长度 2 至 10 的最大性与唯一性。固定题档记载 Shivam Patel 后来在 MathDB 第 375513 题发布证明。第 14.1 节将序列增长极值的识别归功于 T. D. Noe 的 OEIS 评论。",
+      "motivation": "Muney 研究有限 Gilbreath 序列可追加的全体整数。确定有效延拓集基数的精确上界，可以刻画每个长度所允许的最大延拓宽度及其取等情形。",
+      "statement": "对每个整数 $n\\ge 2$，是否都有 $U_n\\in\\mathcal G_n$ 且 $|K_{U_n}|=2^{n-1}+1$，并且每个 $S\\in\\mathcal G_n$ 都满足 $|K_S|\\le 2^{n-1}+1$，只有 $S=U_n$ 时取等号？",
+      "title": "Gilbreath 有效延拓集的最大基数及唯一取等序列（Muney 猜想 30）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072016-90F8-MuneyGilbreathMaximumExtensionWidth",
+  "review_scope": {
+    "boundary_cases": "The range begins at length two, where the unique list [2, 3] has width three. Rows include the apex but exclude row zero. The full extension set permits the last value and smaller values whenever valid, and the exponent n minus one is exact for the admitted lengths.",
+    "correspondence": {
+      "conclusion": "At every such length U_n belongs to the family and has the stated width, while every eligible S has a finite extension set with width at most that value and equality implies S=U_n.",
+      "correspondence": "List.zipWith with the tail implements adjacent differences, recursive row implements the triangle and head? expresses the left edge. List.Pairwise and the initial cons cells implement G_n. Set membership tests the appended list. The natural cardinality inequality with an attaining witness and the equality implication express the full unique maximum.",
+      "definitions": "Sections 1 and 1.2, pp. 1–4, define the adjacent absolute-difference triangle, Gilbreath property, eligible family, full integer valid-extension set, width as cardinality and doubling sequence.",
+      "hypotheses": "Every considered length is at least two. Each competing sequence belongs to G_n, hence is a strictly increasing length-n integer sequence with initial pair (2, 3) and a Gilbreath triangle.",
+      "reviewer": "site-review-YKbAfe09l9oPARBC-kMsPLtCMcgpESWUxqBx7gf6Rzw",
+      "scope": "The two source locations are the same conjecture. Section 16(2)–(5) and the classical prime conjecture concern independent questions. The source proves the attaining width for all n and computes the whole conjecture through ten. The later proof is recorded in the fixed dossier.",
+      "source_statement": "ArXiv:2606.23721v2, Section 12, Conjecture 30, p. 24, restated in Section 16(1), p. 29. For every n at least two, the maximum of the extension width over G_n is 2^(n-1)+1, uniquely achieved by U_n."
+    },
+    "dependencies": "Mathlib lists, ordered integers, absolute value, integer and natural powers, Set.Finite and Set.ncard suffice for the statement. The source uses Corollary 3 for finite width, Corollary 23 and Theorem 29 for attainment. The general bound and uniqueness require their own proof.",
+    "domains": "Lengths and row indices use natural numbers under the source bounds, entries and appended values range over integers, eligible sequences are ordered finite lists, and extension widths are natural cardinalities of finite integer sets.",
+    "nonvacuity": "The explicitly constructed U_n is required to be eligible at every length and attain the proposed positive width. The source’s Corollary 23 and Theorem 29 establish these facts, and the target makes them proof obligations.",
+    "preparer": "site-publication-84df16838af01e8a309e76453c2fb86a638455bf",
+    "reviewer": "site-review-YKbAfe09l9oPARBC-kMsPLtCMcgpESWUxqBx7gf6Rzw",
+    "source_sha256": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3",
+    "target_digest": "69665e130f974e5beea2881c13a890d217ada56bf539b41d20730db1c2adca51"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leila Muney"
+    ],
+    "locator": "§12, Conjecture 30 (Maximum width), p. 24, restated in §16, item (1), p. 29.",
+    "path": "README.md",
+    "prior_credit": "Leila Muney posed Conjecture 30 and proved $|K_{U_n}|=2^{n-1}+1$ for all $n\\ge 2$ in Theorem 29. The paper verified maximality and uniqueness for $2\\le n\\le 10$. The fixed problem dossier records Shivam Patel’s later proof of Conjecture 30 at MathDB 375513.",
+    "revision": "84df16838af01e8a309e76453c2fb86a638455bf",
+    "sha256": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3"
+  },
+  "source_digest": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3",
+  "sources": {
+    "README.md": {
+      "sha256": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- One row of adjacent absolute differences. -/\ndef MuneyGilbreathWidth.difference (s : List ℤ) : List ℤ :=\n  List.zipWith (fun x y => |y - x|) s s.tail\n\n/-- The input is row zero. Each later row is the difference of the preceding row. -/\ndef MuneyGilbreathWidth.row (s : List ℤ) : ℕ → List ℤ\n  | 0 => s\n  | r + 1 => MuneyGilbreathWidth.difference (MuneyGilbreathWidth.row s r)\n\n/-- The leftmost entry is one in every positive row of the triangle. -/\ndef MuneyGilbreathWidth.isGilbreath (s : List ℤ) : Prop :=\n  ∀ r : ℕ, 0 < r → r < s.length → (MuneyGilbreathWidth.row s r).head? = some 1\n\n/-- The family of length-n strictly increasing Gilbreath lists beginning with 2 and 3. -/\ndef MuneyGilbreathWidth.admissible (n : ℕ) (s : List ℤ) : Prop :=\n  s.length = n ∧ s.Pairwise (fun x y => x < y) ∧\n    (∃ tail : List ℤ, s = 2 :: 3 :: tail) ∧ MuneyGilbreathWidth.isGilbreath s\n\n/-- All integer values whose append preserves the Gilbreath condition. -/\ndef MuneyGilbreathWidth.validExtensions (s : List ℤ) : Set ℤ :=\n  {k | MuneyGilbreathWidth.isGilbreath (s ++ [k])}\n\n/-- The doubling sequence, with index i corresponding to source position i + 1. -/\ndef MuneyGilbreathWidth.doubling (n : ℕ) : List ℤ :=\n  (List.range n).map (fun i => (2 : ℤ) ^ i + 1)\n\n/-- Muney's Conjecture 30, including attainment and uniqueness at each length. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    MuneyGilbreathWidth.admissible n (MuneyGilbreathWidth.doubling n) ∧\n    (MuneyGilbreathWidth.validExtensions (MuneyGilbreathWidth.doubling n)).ncard =\n      2 ^ (n - 1) + 1 ∧\n    ∀ s : List ℤ, MuneyGilbreathWidth.admissible n s →\n      (MuneyGilbreathWidth.validExtensions s).Finite ∧\n      (MuneyGilbreathWidth.validExtensions s).ncard ≤ 2 ^ (n - 1) + 1 ∧\n      ((MuneyGilbreathWidth.validExtensions s).ncard = 2 ^ (n - 1) + 1 →\n        s = MuneyGilbreathWidth.doubling n)\n",
+    "state": "preparing",
+    "target_digest": "69665e130f974e5beea2881c13a890d217ada56bf539b41d20730db1c2adca51"
+  },
+  "target_id": "proposition"
+}
