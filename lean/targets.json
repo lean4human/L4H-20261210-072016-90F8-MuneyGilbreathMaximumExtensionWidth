@@ -24,6 +24,30 @@
           "value": "该猜想给出每个长度下有效整数延拓数的精确上界，并刻画所有达到该上界的序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The range begins at length two, where the unique list [2, 3] has width three. Rows include the apex but exclude row zero. The full extension set permits the last value and smaller values whenever valid, and the exponent n minus one is exact for the admitted lengths.",
+        "correspondence": {
+          "conclusion": "At every such length U_n belongs to the family and has the stated width, while every eligible S has a finite extension set with width at most that value and equality implies S=U_n.",
+          "correspondence": "List.zipWith with the tail implements adjacent differences, recursive row implements the triangle and head? expresses the left edge. List.Pairwise and the initial cons cells implement G_n. Set membership tests the appended list. The natural cardinality inequality with an attaining witness and the equality implication express the full unique maximum.",
+          "definitions": "Sections 1 and 1.2, pp. 1–4, define the adjacent absolute-difference triangle, Gilbreath property, eligible family, full integer valid-extension set, width as cardinality and doubling sequence.",
+          "hypotheses": "Every considered length is at least two. Each competing sequence belongs to G_n, hence is a strictly increasing length-n integer sequence with initial pair (2, 3) and a Gilbreath triangle.",
+          "reviewer": "site-review-YKbAfe09l9oPARBC-kMsPLtCMcgpESWUxqBx7gf6Rzw",
+          "scope": "The two source locations are the same conjecture. Section 16(2)–(5) and the classical prime conjecture concern independent questions. The source proves the attaining width for all n and computes the whole conjecture through ten. The later proof is recorded in the fixed dossier.",
+          "source_statement": "ArXiv:2606.23721v2, Section 12, Conjecture 30, p. 24, restated in Section 16(1), p. 29. For every n at least two, the maximum of the extension width over G_n is 2^(n-1)+1, uniquely achieved by U_n."
+        },
+        "dependencies": "Mathlib lists, ordered integers, absolute value, integer and natural powers, Set.Finite and Set.ncard suffice for the statement. The source uses Corollary 3 for finite width, Corollary 23 and Theorem 29 for attainment. The general bound and uniqueness require their own proof.",
+        "domains": "Lengths and row indices use natural numbers under the source bounds, entries and appended values range over integers, eligible sequences are ordered finite lists, and extension widths are natural cardinalities of finite integer sets.",
+        "evidence": {
+          "audit_sha256": "3f0c2f88c88bc8130f37fdd561db189a2eb12ba9d307c88b5025b33808893173",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a09d2954071511f88083c42becfb60bdb58995da69d7639d157e879985c8cd4"
+        },
+        "nonvacuity": "The explicitly constructed U_n is required to be eligible at every length and attain the proposed positive width. The source’s Corollary 23 and Theorem 29 establish these facts, and the target makes them proof obligations.",
+        "preparer": "site-publication-84df16838af01e8a309e76453c2fb86a638455bf",
+        "reviewer": "site-review-YKbAfe09l9oPARBC-kMsPLtCMcgpESWUxqBx7gf6Rzw",
+        "source_sha256": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3",
+        "target_digest": "69665e130f974e5beea2881c13a890d217ada56bf539b41d20730db1c2adca51"
+      },
       "source": {
         "authors": [
           "Leila Muney"
@@ -34,7 +58,7 @@
         "revision": "84df16838af01e8a309e76453c2fb86a638455bf",
         "sha256": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69665e130f974e5beea2881c13a890d217ada56bf539b41d20730db1c2adca51"
     }
   }
