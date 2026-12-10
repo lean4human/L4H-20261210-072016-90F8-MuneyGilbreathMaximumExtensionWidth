@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to two the only positive row has one entry. Later empty rows are harmless because the Gilbreath predicate checks only positive rows shorter than the input length.",
+      "clause": "triangle",
+      "conclusion": "Row zero is the original list. Each successor row is the adjacent absolute differences of the preceding row, exactly as in Section 1.",
+      "definitions": "Zipping the list with its tail pairs each entry with its immediate successor. Absolute integer subtraction gives the exact unsigned difference and shortens the row by one.",
+      "dependencies": "Uses the Mathlib integer absolute value and standard List.zipWith and List.tail operations without additional mathematical assumptions.",
+      "hypotheses": "The paper begins with a finite sequence of integers, represented directly by List ℤ. No ordering restriction is needed to define the triangle.",
+      "nonvacuity": "Every finite integer list has a recursively defined difference triangle, so the definitions apply in particular to the doubling sequence.",
+      "quantifiers": "The recursive definition covers every list and every natural row index, with the paper using rows zero through n minus one and valid entries within each row.",
+      "scope_and_credit": "Muney, Section 1, printed page 1, defines this triangle. The zero-based list implementation encodes the author’s one-based entry positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-two list is tested at row one alone. The top row and rows beyond the apex are outside the stated row range.",
+      "clause": "gilbreath",
+      "conclusion": "The condition requires the leftmost entry of every positive row of the difference triangle to be one.",
+      "definitions": "The optional head of the recursively computed row represents its leftmost entry. Equality to some 1 asserts both existence and the required integer value.",
+      "dependencies": "Depends on the row and difference definitions and standard List.head? equality. The index conditions guarantee the intended rows.",
+      "hypotheses": "Only the finite integer list and its row bounds are used. The predicate itself imposes neither increase nor the starting pair.",
+      "nonvacuity": "The pair (2, 3) has first difference equal to one and provides a genuine eligible instance at the smallest permitted length.",
+      "quantifiers": "The universal natural row variable ranges precisely over indices from one to the length minus one.",
+      "scope_and_credit": "Section 1, p. 1, and Figure 1, p. 2, define precisely this Gilbreath condition for finite integer sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two, the starting pair and length force exactly the list [2, 3]. The target never requests a length below two.",
+      "clause": "admissible",
+      "conclusion": "The four conjuncts jointly express membership in the paper’s family of eligible length-n prefixes.",
+      "definitions": "Length equality, pairwise strict comparison in list order, the initial two cons cells and isGilbreath are the defining properties of the family G_n.",
+      "dependencies": "Uses standard ordered lists, length and the preceding finite triangle predicate. There is no finiteness assumption on the family.",
+      "hypotheses": "Conjecture 30 takes n at least two and requires the original sequence to be strictly increasing and start with 2 and 3.",
+      "nonvacuity": "Corollary 23 supplies the eligible doubling family for each length, and Section 14 records the single member of G_2.",
+      "quantifiers": "At each natural length n the predicate applies to every finite integer list, with membership precisely characterized by the four conjuncts.",
+      "scope_and_credit": "Section 1, p. 2, gives the exact family G_n. Its stated shift generalization is outside this target’s fixed starting pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values equal to or below the final entry are included when valid. The larger set is explicit in Section 1.2, p. 3, which separately names K_S^+.",
+      "clause": "valid-extensions",
+      "conclusion": "An integer belongs to K_S exactly when the appended sequence has the required leftmost entries in every positive row.",
+      "definitions": "Append a singleton to the original list and test isGilbreath on the resulting length-n-plus-one triangle. The resulting set is exactly K_S.",
+      "dependencies": "Depends only on integer list append and the Gilbreath predicate, with no use of the signed-sum relaxation or candidate interval.",
+      "hypotheses": "The target uses this set for eligible S. The definition itself is meaningful for all lists and does not assume that the extension is increasing.",
+      "nonvacuity": "The full extension set for the eligible pair has three elements by Table 1, including the final entry itself under the Gilbreath definition.",
+      "quantifiers": "Set membership ranges over every integer k for each eligible sequence. There is no restriction on the order position of k relative to the last entry.",
+      "scope_and_credit": "Section 1, p. 2, and the notation guide on p. 3 distinguish the full valid-extension set from its increasing part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the same finite interval bound applies. No empty or unbounded exceptional set is dropped from the target.",
+      "clause": "finiteness",
+      "conclusion": "Explicit Set.Finite guarantees that Set.ncard is the ordinary finite cardinality for the set under discussion.",
+      "definitions": "The paper’s bound on the distance of each extension from the last term confines K_S to a finite interval of integers.",
+      "dependencies": "Depends mathematically on the candidate bound proved in Corollary 3. The Lean target makes finiteness a conclusion requiring proof.",
+      "hypotheses": "Corollary 3 applies to Gilbreath sequences, and admissible includes precisely that property as one of its conjuncts.",
+      "nonvacuity": "The actual finite extension sets are constructed by the paper and its doubling example has positive size 2^(n-1)+1.",
+      "quantifiers": "The finite-set conclusion applies to every eligible s at each length n at least two, including the doubling sequence by its eligibility.",
+      "scope_and_credit": "Corollary 3, p. 9, is an established result of the source paper. Its inclusion with cardinality is a faithful consequence of the source assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two the list is [2, 3], with exponent zero at its first position. The indexing has no truncated subtraction at the first position.",
+      "clause": "doubling",
+      "conclusion": "The first terms are 2, 3, 5, 9, 17 and the last term is 2^(n-1)+1, exactly the displayed doubling sequence.",
+      "definitions": "The integer expression 2 raised to the zero-based position plus one gives the same ordered list as the one-based power 2^(i-1)+1.",
+      "dependencies": "Uses natural indexing and integer powers, with admissibility and cardinality subsequently required as explicit target conclusions.",
+      "hypotheses": "The target uses the definition for n at least two. No existence hypothesis about an extremizer is built into this list construction.",
+      "nonvacuity": "List.range n and map construct an actual list for each length, independently of whether maximality or uniqueness holds.",
+      "quantifiers": "The list covers precisely the natural indices zero through n minus one, corresponding to paper positions one through n.",
+      "scope_and_credit": "Section 1.2, p. 4, and Corollary 23, pp. 20–21, specify this doubling sequence and its width.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to two the exponent is one and the prescribed width is three, in agreement with Table 1. Natural subtraction is exact on the permitted range.",
+      "clause": "attainment",
+      "conclusion": "The conjunction requires an eligible witness at the stated value 2^(n-1)+1 for every length, providing the attainment part of the maximum.",
+      "definitions": "The doubling sequence, eligible family, full valid-extension set and its finite cardinality are exactly the objects defined in Sections 1 and 1.2.",
+      "dependencies": "Attainment is supported by the source proof of Corollary 23 and Theorem 29. Finiteness of the witness set follows from eligibility and the universal finiteness conjunct.",
+      "hypotheses": "Only the lower bound n at least two is assumed at this stage. Eligibility of the named sequence is itself demanded as a conclusion.",
+      "nonvacuity": "Corollary 23 and Theorem 29 give the actual witness and its width at all permitted lengths, independently of the conjectured bound.",
+      "quantifiers": "The outer universal quantifier covers all natural n at least two, equivalent to all integers n at least two in the source.",
+      "scope_and_credit": "Section 12, p. 24, includes the named maximizer in Conjecture 30 and proves its width in Theorem 29. The source’s established attainment is credited to Muney.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length-two bound is three and the length-three bound is five. The universal statement extends through all lengths beyond the finite computation.",
+      "clause": "maximum-bound",
+      "conclusion": "The inequality is in the upper-bound direction. Together with the attained value, it asserts the maximum cardinality required by the conjecture.",
+      "definitions": "The finite cardinality of the full extension set is compared to the natural number 2^(n-1)+1. The same number is attained by the doubling list.",
+      "dependencies": "The source proves finiteness and attainment and verifies the upper bound through length ten. Proving the remaining all-length inequality is a genuine obligation.",
+      "hypotheses": "The antecedent is precisely admissibility as in G_n, with length, initial pair, strict increase and the positive-row condition.",
+      "nonvacuity": "The named attaining sequence is required separately. Explicit finiteness prevents interpreting infinite sets through their default ncard value.",
+      "quantifiers": "Within each quantified length n at least two, every eligible integer list is subject to the bound, with no restriction to enumerated lengths.",
+      "scope_and_credit": "Section 12, Conjecture 30, p. 24, and Section 16(1), p. 29, state this maximum-cardinality problem. Section 14 establishes the finite computational range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two the initial pair already forces U_2. At every larger length the implication concerns all eligible lists of that length.",
+      "clause": "uniqueness",
+      "conclusion": "The equality case has the direction from width equality to list equality. The separate attainment conjunct supplies the converse and establishes unique achievement.",
+      "definitions": "The equality of cardinalities is the exact natural value of the finite valid-extension set. List equality identifies all positions of the sequence.",
+      "dependencies": "Uses the same finite set, doubling list and natural bound as the attainment and universal inequality clauses. No uniqueness claim is assumed.",
+      "hypotheses": "The implication is under the same universal admissibility hypotheses as the upper bound, and its additional antecedent is the attained width.",
+      "nonvacuity": "The separate admissibility and cardinality clauses ensure that the equality case is attained, so uniqueness cannot hold merely through lack of examples.",
+      "quantifiers": "For every n at least two and every eligible s, equality at the proposed bound implies equality of the entire ordered list with U_n.",
+      "scope_and_credit": "Conjecture 30 says uniquely achieved by U_n, and Section 16(1) repeats that qualification. The fixed dossier records Patel’s later proof of this conjecture at MathDB 375513.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a09d2954071511f88083c42becfb60bdb58995da69d7639d157e879985c8cd4",
+  "repository": "lean4human/L4H-20261210-072016-90F8-MuneyGilbreathMaximumExtensionWidth",
+  "reviewer_operation": "site-review-YKbAfe09l9oPARBC-kMsPLtCMcgpESWUxqBx7gf6Rzw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README matches the decoded publication request and its published English content. The exact sources are arXiv:2606.23721v2, Sections 1 and 1.2, pp. 1–4, Corollary 3, p. 9, Corollary 23, pp. 20–21, and Section 12, Theorem 29 and Conjecture 30, p. 24, with the identical open question in Section 16(1), p. 29. The nine clauses account for every definition, the domain and hypotheses, finiteness, the explicit attaining sequence, the universal upper bound and the unique equality case. The source’s maximum assertion is equivalent to the conjunction of an eligible attaining witness and an all-eligible upper bound, with the equality implication supplying uniqueness. The finite-set condition is a consequence of the paper’s candidate bound. The bilingual text and same-version KaTeX record agree with these objects, restrictions and directions. The fixed dossier reports a later written proof by Patel, while the separately registered component-count theorem addresses Section 16(4).",
+  "source_digest": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3",
+  "target_id": "proposition"
+}
