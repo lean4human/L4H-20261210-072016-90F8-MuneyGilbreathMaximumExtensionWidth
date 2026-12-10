@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072016-90F8-MuneyGilbreathMaximumExtensionWidth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, is $U_n\\in\\mathcal G_n$ with $|K_{U_n}|=2^{n-1}+1$, and does every $S\\in\\mathcal G_n$ satisfy $|K_S|\\le 2^{n-1}+1$ with equality only when $S=U_n$?",
+          "title": "Muney’s Conjecture 30 on maximum Gilbreath extension width",
+          "value": "The conjecture gives a sharp bound on the number of valid integer extensions at each length and characterizes every sequence attaining the bound."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，是否都有 $U_n\\in\\mathcal G_n$ 且 $|K_{U_n}|=2^{n-1}+1$，并且每个 $S\\in\\mathcal G_n$ 都满足 $|K_S|\\le 2^{n-1}+1$，只有 $S=U_n$ 时取等号？",
+          "title": "Gilbreath 有效延拓集的最大基数及唯一取等序列（Muney 猜想 30）",
+          "value": "该猜想给出每个长度下有效整数延拓数的精确上界，并刻画所有达到该上界的序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leila Muney"
+        ],
+        "locator": "§12, Conjecture 30 (Maximum width), p. 24, restated in §16, item (1), p. 29.",
+        "path": "README.md",
+        "prior_credit": "Leila Muney posed Conjecture 30 and proved $|K_{U_n}|=2^{n-1}+1$ for all $n\\ge 2$ in Theorem 29. The paper verified maximality and uniqueness for $2\\le n\\le 10$. The fixed problem dossier records Shivam Patel’s later proof of Conjecture 30 at MathDB 375513.",
+        "revision": "84df16838af01e8a309e76453c2fb86a638455bf",
+        "sha256": "09f2f61f461d54b70c339fe09340f98740995c76d011f8d4bb82b71797fc67e3"
+      },
+      "state": "preparing",
+      "target_digest": "69665e130f974e5beea2881c13a890d217ada56bf539b41d20730db1c2adca51"
+    }
+  }
 }
